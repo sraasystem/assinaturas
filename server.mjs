@@ -798,7 +798,16 @@ async function handle(request, response) {
 createServer((request, response) => {
   handle(request, response).catch((error) => {
     const status = Number.isInteger(error.status) ? error.status : 500;
-    if (status >= 500) console.error('Falha ao processar requisicao.');
+    if (status >= 500) {
+      const details = error instanceof Error
+        ? { name: error.name, code: error.code || null, message: error.message, stack: error.stack }
+        : { value: String(error) };
+      console.error('Falha ao processar requisicao.', JSON.stringify({
+        method: request.method,
+        path: new URL(request.url, 'http://localhost').pathname,
+        ...details,
+      }));
+    }
     if (!response.headersSent) sendJson(response, status, { error: status >= 500 ? 'Nao foi possivel concluir a operacao.' : error.message });
     else response.destroy();
   });
