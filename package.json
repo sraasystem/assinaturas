@@ -1,0 +1,13 @@
+{
+  "name": "dentistas-signature-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "pdf-lib": "^1.17.1"
+  }
+}

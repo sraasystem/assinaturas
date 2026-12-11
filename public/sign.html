@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#163451">
+    <meta name="referrer" content="no-referrer">
+    <title>Assinatura de contrato</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/sign.js" defer></script>
+  </head>
+  <body class="sign-page">
+    <header class="topbar sign-topbar">
+      <a class="brand" href="#documento" aria-label="Ir para o contrato">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span><strong>Assinatura de contrato</strong><small>Documento protegido por link individual</small></span>
+      </a>
+      <span class="secure-label"><span aria-hidden="true">●</span> Conexão segura</span>
+    </header>
+
+    <main class="sign-layout">
+      <section class="sign-intro">
+        <p class="eyebrow">REVISE ANTES DE ASSINAR</p>
+        <h1 id="contract-title">Carregando contrato…</h1>
+        <p id="contract-summary" class="muted">Estamos preparando a cópia do documento vinculada a este pedido.</p>
+        <p id="sign-status" class="form-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <div id="sign-workspace" class="sign-workspace hidden">
+        <section class="document-panel" id="documento" aria-labelledby="document-heading">
+          <div class="document-heading">
+            <div><span class="eyebrow">DOCUMENTO COMPLETO</span><h2 id="document-heading">Contrato em PDF</h2></div>
+            <a id="open-original" class="button button-quiet" target="_blank" rel="noopener noreferrer">Abrir em outra guia</a>
+          </div>
+          <iframe id="contract-frame" class="contract-frame" title="Visualização completa do contrato em PDF"></iframe>
+          <p class="document-help">Confira o quadro-resumo e as cláusulas até o final do documento antes de assinar.</p>
+        </section>
+
+        <section id="signature-panel" class="panel signature-panel" aria-labelledby="signature-heading">
+          <div class="sign-step"><span class="step-number">1</span><span>Leia o contrato inteiro no painel ao lado.</span></div>
+          <div class="sign-step"><span class="step-number">2</span><span>Confirme seus dados e assine no quadro.</span></div>
+          <h2 id="signature-heading">Confirmação e assinatura</h2>
+          <form id="signature-form" class="signature-form">
+            <label class="field">
+              <span>Nome completo <b aria-hidden="true">*</b></span>
+              <input id="signer-name" name="signerName" autocomplete="name" maxlength="120" required placeholder="Digite seu nome completo">
+            </label>
+            <div class="field">
+              <div class="signature-label-row"><span>Assinatura manuscrita <b aria-hidden="true">*</b></span><button id="clear-signature" class="text-button" type="button">Limpar</button></div>
+              <canvas id="signature-canvas" class="signature-canvas" aria-label="Quadro para desenhar sua assinatura"></canvas>
+              <small>Use o dedo na tela ou o mouse. Uma rubrica visual será aplicada no canto inferior direito de cada página e o comprovante completo ficará ao final do PDF.</small>
+            </div>
+            <label class="consent-field">
+              <input id="consent" type="checkbox" required>
+              <span>Declaro que tive oportunidade de ler o contrato exibido e concordo com os termos. Autorizo o registro eletrônico da assinatura e sua rubrica visual em cada página.</span>
+            </label>
+            <div class="audit-note"><span aria-hidden="true">✓</span><p>O sistema registra nome, imagem da assinatura, data e hora, endereço IP e uma identificação digital do PDF apresentado.</p></div>
+            <p id="signature-message" class="form-message" role="alert" aria-live="assertive"></p>
+            <button id="sign-button" class="button button-primary button-full" type="submit">Confirmar e assinar contrato</button>
+            <p class="small muted legal-note">Este protótipo registra uma assinatura manuscrita eletrônica; ele não aplica certificado ICP-Brasil.</p>
+          </form>
+        </section>
+      </div>
+
+      <section id="completion-panel" class="panel completion-panel hidden" aria-live="polite">
+        <div class="completion-icon" aria-hidden="true">✓</div>
+        <p class="eyebrow">ASSINATURA REGISTRADA</p>
+        <h2 id="completion-title">Contrato assinado</h2>
+        <p id="completion-copy" class="muted"></p>
+        <div class="completion-actions">
+          <a id="view-signed" class="button button-primary" target="_blank" rel="noopener noreferrer">Visualizar cópia assinada</a>
+          <a id="download-signed" class="button button-secondary">Baixar PDF assinado</a>
+        </div>
+        <p class="small muted legal-note">A cópia contém uma rubrica visual em cada página original e o comprovante de assinatura anexado ao final.</p>
+      </section>
+
+      <section id="invalid-panel" class="panel error-panel hidden">
+        <div class="error-icon" aria-hidden="true">!</div>
+        <h2>Não foi possível abrir este contrato</h2>
+        <p id="invalid-copy" class="muted">Confira o link recebido ou solicite um novo link à pessoa que enviou o contrato.</p>
+      </section>
+    </main>
+  </body>
+</html>

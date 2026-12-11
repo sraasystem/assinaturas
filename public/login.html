@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a43">
+    <title>Entrar · Assinaturas</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/login.js" defer></script>
+  </head>
+  <body class="login-body">
+    <main class="login-shell">
+      <section class="login-welcome" aria-labelledby="welcome-title">
+        <a class="login-brand" href="/login" aria-label="Assinaturas">
+          <span class="login-brand-mark" aria-hidden="true">S</span>
+          <span><strong>Assinaturas</strong><small>Gestão de contratos</small></span>
+        </a>
+        <div class="login-welcome-copy">
+          <p class="login-eyebrow">SIMPLES E ORGANIZADO</p>
+          <h1 id="welcome-title">Seus contratos, em boas mãos.</h1>
+          <p>Crie pedidos de assinatura, compartilhe com segurança e acompanhe cada documento em um só lugar.</p>
+          <ul class="login-benefits">
+            <li><span aria-hidden="true">✓</span> Links individuais para cada signatário</li>
+            <li><span aria-hidden="true">✓</span> Acompanhamento dos documentos</li>
+            <li><span aria-hidden="true">✓</span> Cópias assinadas sempre disponíveis</li>
+          </ul>
+        </div>
+        <div class="login-welcome-footer"><span class="login-status-dot"></span> Área administrativa protegida</div>
+      </section>
+
+      <section class="login-form-panel" aria-labelledby="login-title">
+        <div class="login-form-content">
+          <p class="login-form-eyebrow">BEM-VINDO DE VOLTA</p>
+          <h2 id="login-title">Acesse sua conta</h2>
+          <p class="login-form-description">Entre com seu usuário e senha para continuar.</p>
+
+          <form id="login-form" class="login-form">
+            <label class="login-field" for="username">
+              <span>Usuário</span>
+              <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+            </label>
+            <div class="login-field">
+              <label for="password">Senha</label>
+              <span class="login-password-wrap">
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+                <button id="toggle-password" class="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+              </span>
+            </div>
+            <p id="login-message" class="login-message" role="status" aria-live="polite"></p>
+            <button id="login-button" class="button button-primary login-submit" type="submit">
+              <span>Entrar no painel</span><span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <p class="login-security"><span aria-hidden="true">◆</span> Sua conexão é protegida e sua sessão expira automaticamente.</p>
+        </div>
+        <footer class="login-footer">Protótipo independente de assinaturas</footer>
+      </section>
+    </main>
+  </body>
+</html>

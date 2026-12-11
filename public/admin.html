@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#163451">
+    <title>Painel de assinaturas</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/admin.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/admin" aria-label="Painel de assinaturas">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span><strong>Assinaturas</strong><small>Protótipo independente</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="prototype-tag">AMBIENTE DE DEMONSTRAÇÃO</span>
+        <button id="logout-button" class="logout-button" type="button">Sair</button>
+      </div>
+    </header>
+
+    <main class="admin-layout">
+      <section class="intro">
+        <p class="eyebrow">DOCUMENTOS E ACEITES</p>
+        <h1>Envie contratos para assinatura</h1>
+        <p>Cadastre um link público de PDF para cada assinatura. O sistema guarda a cópia apresentada, cria um link individual, aplica uma rubrica discreta em cada página e anexa o comprovante ao fim do documento assinado.</p>
+      </section>
+
+      <section class="panel create-panel" aria-labelledby="create-title">
+        <div class="panel-heading">
+          <div><span class="step-number">1</span><h2 id="create-title">Novo pedido de assinatura</h2></div>
+          <span class="muted small">PDF público via HTTPS · até 25 MB</span>
+        </div>
+        <form id="create-form" class="form-grid">
+          <label class="field field-wide">
+            <span>Link direto do contrato em PDF <b aria-hidden="true">*</b></span>
+            <input id="contract-url" name="contractUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://exemplo.com/contrato.pdf" required>
+            <small>Use o endereço que abre ou baixa diretamente o PDF. O arquivo fica guardado como uma cópia fixa para este pedido.</small>
+          </label>
+          <label class="field field-wide">
+            <span>Título ou número do contrato <b aria-hidden="true">*</b></span>
+            <input id="contract-title" name="contractTitle" type="text" maxlength="120" autocomplete="off" placeholder="Ex.: Contrato 2026-014 · Tratamento odontológico" required>
+            <small>Esse nome aparecerá na lista, no link enviado e no comprovante de assinatura.</small>
+          </label>
+          <label class="field">
+            <span>Nome para identificar quem vai assinar</span>
+            <input id="signer-name" name="signerName" autocomplete="name" maxlength="120" placeholder="Ex.: Maria da Silva">
+          </label>
+          <label class="field">
+            <span>WhatsApp com DDD</span>
+            <input id="whatsapp-phone" name="whatsappPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-0000">
+            <small>O botão abre o WhatsApp com a mensagem pronta; você escolhe o contato e envia.</small>
+          </label>
+          <div class="form-actions field-wide">
+            <p id="create-message" class="form-message" role="status" aria-live="polite"></p>
+            <button id="create-button" class="button button-primary" type="submit">Criar link de assinatura</button>
+          </div>
+        </form>
+        <div id="created-link" class="created-link hidden" aria-live="polite"></div>
+      </section>
+
+      <section class="panel requests-panel" aria-labelledby="requests-title">
+        <div class="panel-heading list-heading">
+          <div><span class="step-number">2</span><h2 id="requests-title">Pedidos e documentos</h2></div>
+          <button id="refresh-button" class="button button-quiet" type="button">Atualizar lista</button>
+        </div>
+        <p id="list-message" class="form-message" role="status" aria-live="polite"></p>
+        <div id="requests-list" class="requests-list" aria-live="polite"></div>
+      </section>
+
+      <footer class="prototype-note">
+        <strong>Protótipo.</strong> Cada link é de uso único. O conteúdo original é preservado, com uma rubrica visual no canto inferior direito de cada página; a cópia final recebe também uma página com a assinatura e os dados de auditoria. Antes de usar com contratos reais, revise autenticação, privacidade, retenção e requisitos jurídicos com sua equipe.
+      </footer>
+    </main>
+  </body>
+</html>

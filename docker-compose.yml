@@ -1,0 +1,39 @@
+name: dentistas-signature-prototype
+
+services:
+  dentistas_assinatura_prototype:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATA_DIR: /data
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:?Defina PUBLIC_BASE_URL no .env}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:?Defina ADMIN_USERNAME no .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Defina ADMIN_PASSWORD no .env}
+      TOKEN_SECRET: ${TOKEN_SECRET:?Defina TOKEN_SECRET no .env}
+    ports:
+      - "127.0.0.1:${SIGNATURE_PORT:-3088}:3000"
+    volumes:
+      - signature_prototype_data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - signature_internal
+      - web
+
+volumes:
+  signature_prototype_data:
+
+networks:
+  signature_internal:
+    driver: bridge
+  web:
+    external: true
+    name: web
